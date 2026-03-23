@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock AI Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SA</div>
+      <div>
+        <h1>Stock AI Platform</h1>
+        <p>Professional stock dashboard with AI analysis</p>
+      </div>
+    </div>
+    <button class="secondary-btn" onclick="toggleDarkMode()">Toggle Theme</button>
+  </div>
+
+  <div class="page">
+    <section class="hero-card">
+      <div class="hero-left">
+        <h2>Analyze Indian Stocks Smarter</h2>
+        <p>Support, resistance, trend, entry, stop loss, target, chart, news and chatbot in one dashboard.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h3>Stock Analyzer</h3>
+        <p>Enter NSE stock like RELIANCE, TCS, INFY, HDFCBANK</p>
+      </div>
+
+      <div class="search-row">
+        <input id="symbol" type="text" placeholder="Enter stock symbol e.g. RELIANCE" />
+        <select id="timeframe">
+          <option value="intraday">Intraday</option>
+          <option value="short" selected>Short Term</option>
+          <option value="long">Long Term</option>
+        </select>
+        <button onclick="analyzeStock()">Analyze</button>
+        <button class="secondary-btn" onclick="addWatch()">Add Watchlist</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h3>AI Stock Analysis</h3>
+      </div>
+      <div id="result" class="result-area">
+        <p class="muted">Your stock analysis will appear here.</p>
+      </div>
+    </section>
+
+    
+
+    <section class="card">
+      <div class="section-head">
+        <h3>Professional Stock Chart</h3>
+        <p id="chart-title">Selected stock chart</p>
+      </div>
+      <div class="chart-box">
+        <canvas id="stockChart"></canvas>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <div class="card">
+        <div class="section-head">
+          <h3>Market Snapshot</h3>
+        </div>
+        <div id="indices-list" class="list-area">
+          <p class="muted">Loading market snapshot...</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3>Recent Searches</h3>
+        </div>
+        <div id="recent-searches" class="chip-area">
+          <p class="muted">No recent searches yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <div class="card">
+        <div class="section-head">
+          <h3>Top Gainers</h3>
+        </div>
+        <div id="gainers-list" class="list-area">
+          <p class="muted">Loading gainers...</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3>Top Losers</h3>
+        </div>
+        <div id="losers-list" class="list-area">
+          <p class="muted">Loading losers...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <div class="card">
+        <div class="section-head">
+          <h3>Stock News</h3>
+        </div>
+        <div id="news-list" class="list-area">
+          <p class="muted">Stock news will appear here after analysis.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3>Watchlist</h3>
+        </div>
+        <div id="watchlist" class="list-area">
+          <p class="muted">No stocks in watchlist.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h3>AI Stock Chatbot</h3>
+      </div>
+
+      <div class="chat-row">
+        <input id="chat-input" type="text" placeholder="Example: analyze RELIANCE intraday" />
+        <button onclick="sendChatMessage()">Send</button>
+      </div>
+
+      <div id="chat-response" class="chat-response">
+        <p class="muted">Chatbot reply will appear here.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
